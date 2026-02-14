@@ -1,7 +1,7 @@
 -- oil
 -- https://github.com/stevearc/oil.nvim
 -- Neovim file explorer: edit your filesystem like a buffer
-{
+return {
   'stevearc/oil.nvim',
   ---@module 'oil'
   ---@type oil.SetupOpts
