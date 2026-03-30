@@ -11,9 +11,9 @@ vim.pack.add {
 }
 
 -- vim.keymap.set('n', '/', ':Neotree toggle current reveal_force_cwd<CR>')
-vim.keymap.set('n', 'gd', ':Neotree float reveal_file=<cfile> reveal_force_cwd<CR>')
-vim.keymap.set('n', '<leader>b', ':Neotree toggle show buffers right<CR>')
-vim.keymap.set('n', '<leader>s', ':Neotree float git_status<CR>')
+vim.keymap.set('n', 'gd', '<cmd>Neotree float reveal_file=<cfile> reveal_force_cwd<CR>')
+vim.keymap.set('n', '<leader>b', '<cmd>Neotree toggle show buffers right<CR>')
+vim.keymap.set('n', '<leader>s', '<cmd>Neotree float git_status<CR>')
 vim.keymap.set('n', '\\', function()
   local reveal_file = vim.fn.expand '%:p'
   if reveal_file == '' then

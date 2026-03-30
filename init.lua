@@ -17,4 +17,7 @@ vim.diagnostic.config {
   },
 }
 
-require 'config'
+require 'config.options'
+require 'config.keymaps'
+require 'config.autocmds'
+require 'config.lsp'
