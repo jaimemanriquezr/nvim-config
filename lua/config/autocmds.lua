@@ -1,11 +1,3 @@
---  See `:help lua-guide-autocommands`
-vim.api.nvim_command 'augroup neovim_terminal'
-vim.api.nvim_command 'autocmd!'
-vim.api.nvim_command 'autocmd TermOpen * startinsert'
-vim.api.nvim_command 'autocmd TermOpen * :set nonumber norelativenumber'
-vim.api.nvim_command 'autocmd TermOpen * nnoremap <buffer> <C-c> i<C-c>'
-vim.api.nvim_command 'augroup END'
-
 -- Highlight when yanking (copying) text
 --  See `:help vim.highlight.on_yank()`
 vim.api.nvim_create_autocmd('TextYankPost', {
@@ -41,15 +33,3 @@ vim.api.nvim_create_autocmd({'BufWritePre'}, {
 		vim.fn.setpos('.', save_cursor)
 	end,
 })
-
-vim.api.nvim_create_autocmd({'BufWritePost'}, {
-	pattern = {'*.asy'},
-	command = '!asy -o "%:p:h/" %',
-})
-
--- local asydetect = vim.api.nvim_create_augroup('vimrc', {clear = true})
--- vim.api.nvim_create_autocmd({'BufNewFile', 'BufRead'}, {
--- 	pattern = '*.asy',
--- 	group = asydetect,
--- 	command = 'setf asymptote'
--- })
