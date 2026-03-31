@@ -1,5 +1,7 @@
 vim.pack.add { 'https://github.com/neovim/nvim-lspconfig' }
 
+vim.pack.add { 'https://github.com/hrsh7th/cmp-nvim-lsp' }
+local capabilities = require('cmp_nvim_lsp').default_capabilities()
 vim.lsp.config('*', {
   capabilities = {
     textDocument = {
