@@ -6,10 +6,7 @@ vim.api.nvim_create_autocmd('VimEnter', {
     vim.pack.add { 'https://github.com/folke/which-key.nvim' }
     require('which-key').setup {
       icons = {
-        -- set icon mappings to true if you have a Nerd Font
         mappings = vim.g.have_nerd_font,
-        -- If you are using a Nerd Font: set icons.keys to an empty table which will use the
-        -- default which-key.nvim defined Nerd Font icons, otherwise define a string table
         keys = vim.g.have_nerd_font and {} or {
           Up = '<Up> ',
           Down = '<Down> ',
@@ -40,8 +37,6 @@ vim.api.nvim_create_autocmd('VimEnter', {
           F11 = '<F11>',
           F12 = '<F12>',
         },
-
-        -- Document existing key chains
         spec = {
           { '<leader>c', group = '[C]ode', mode = { 'n', 'x' } },
           { '<leader>d', group = '[D]ocument' },
