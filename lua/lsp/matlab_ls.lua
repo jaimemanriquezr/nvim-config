@@ -1,2 +1,1 @@
--- from nvim-lspconfig
 return {}

@@ -61,7 +61,7 @@ cmp.setup.filetype('gitcommit', {
     { name = 'buffer' },
   }),
 })
-require('cmp_git').setup()
+require('cmp_git').setup {}
 
 cmp.setup.filetype('tex', {
   sources = {

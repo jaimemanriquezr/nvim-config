@@ -12,10 +12,14 @@ vim.g.vimtex_compiler_method = 'latexmk'
 
 if jit.os == 'OSX' then
   vim.g.vimtex_view_method = 'skim'
--- vim.g.vimtex_view_skim_activate = 1
--- vim.g.vimtex_view_skim_sync = 1
--- vim.g.vimtex_view_skim_reading_bar = 1
+  -- vim.g.vimtex_view_skim_activate = 1
+  -- vim.g.vimtex_view_skim_sync = 1
+  -- vim.g.vimtex_view_skim_reading_bar = 1
 else
   vim.g.vimtex_view_method = 'zathura_simple'
   -- vim.g.vimtex_view_zathura_use_synctex = 0
 end
+
+vim.pack.add { 'https://github.com/L3MON4D3/LuaSnip', 'https://github.com/iurimateus/luasnip-latex-snippets.nvim' }
+require('luasnip-latex-snippets').setup()
+require('luasnip').config.setup { enable_autosnippets = true }

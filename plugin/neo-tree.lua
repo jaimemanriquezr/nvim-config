@@ -16,16 +16,12 @@ require('neo-tree').setup {
     mappings = {
       ['\\'] = 'close_window',
       ['e'] = function()
-        vim.api.nvim_exec('Neotree focus filesystem', true)
+        vim.api.nvim_command 'Neotree focus filesystem'
       end,
       ['b'] = function()
-        vim.api.nvim_exec('Neotree focus buffers', true)
+        vim.api.nvim_command 'Neotree focus buffers'
       end,
     },
-  },
-  source_selector = {
-    winbar = false,
-    statusline = false,
   },
 }
 vim.keymap.set('n', 'gd', '<cmd>Neotree float reveal_file=<cfile> reveal_force_cwd<CR>')
@@ -45,6 +41,6 @@ vim.keymap.set('n', '\\', function()
   end
   require('neo-tree.command').execute {
     reveal_file = reveal_file, -- path to file or folder to reveal
-    reveal_force_cwd = true, -- change cwd without asking if needed
+    reveal_force_cwd = true,   -- change cwd without asking if needed
   }
 end, { desc = 'Open neo-tree at current file or working directory' })

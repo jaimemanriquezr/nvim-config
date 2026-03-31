@@ -23,7 +23,7 @@ vim.api.nvim_create_autocmd('CursorMoved', {
 
 -- https://vi.stackexchange.com/questions/37421/how-to-remove-neovim-trailing-white-space/37427#37427
 -- Remove trailing whitespace
-vim.api.nvim_create_autocmd({'BufWritePre'}, {
+vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
 	pattern = { '*' },
 	callback = function()
 		local save_cursor = vim.fn.getpos '.'
