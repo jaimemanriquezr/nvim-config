@@ -20,6 +20,10 @@ else
   -- vim.g.vimtex_view_zathura_use_synctex = 0
 end
 
-vim.pack.add { 'https://github.com/L3MON4D3/LuaSnip', 'https://github.com/iurimateus/luasnip-latex-snippets.nvim' }
+vim.pack.add {
+  'https://github.com/L3MON4D3/LuaSnip',
+  'https://github.com/iurimateus/luasnip-latex-snippets.nvim',
+  'https://github.com/rafamadriz/friendly-snippets',
+}
 require('luasnip-latex-snippets').setup()
 require('luasnip').config.setup { enable_autosnippets = true }

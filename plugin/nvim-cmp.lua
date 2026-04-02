@@ -1,16 +1,13 @@
 -- nvim-cmp
 -- Autocompletion
 vim.pack.add {
+  'https://github.com/L3MON4D3/LuaSnip',
+  'https://github.com/hrsh7th/nvim-cmp',
   'https://github.com/hrsh7th/cmp-buffer',
   'https://github.com/hrsh7th/cmp-path',
   'https://github.com/hrsh7th/cmp-cmdline',
-  'https://github.com/hrsh7th/nvim-cmp',
-  'https://github.com/petertriho/cmp-git',
-}
-
-vim.pack.add {
-  'https://github.com/L3MON4D3/LuaSnip',
   'https://github.com/saadparwaiz1/cmp_luasnip',
+  'https://github.com/petertriho/cmp-git',
 }
 
 local cmp = require 'cmp'
@@ -49,9 +46,7 @@ cmp.setup {
   sources = cmp.config.sources({
     { name = 'nvim_lsp' },
     { name = 'luasnip' },
-  }, {
-    { name = 'buffer' },
-  }),
+  }, {}),
 }
 
 cmp.setup.filetype('gitcommit', {
@@ -67,7 +62,6 @@ cmp.setup.filetype('tex', {
   sources = {
     { name = 'vimtex' },
     { name = 'luasnip' },
-    { name = 'buffer' },
   },
 })
 

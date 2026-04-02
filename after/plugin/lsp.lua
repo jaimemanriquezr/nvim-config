@@ -1,8 +1,29 @@
-vim.pack.add { 'https://github.com/neovim/nvim-lspconfig' }
+-- mason
+-- Portable package manager for Neovim that runs everywhere Neovim runs. Easily install and manage LSP servers, DAP servers, linters, and formatters.
+vim.pack.add { 'https://github.com/mason-org/mason.nvim' }
+require('mason').setup {
+  opts = {
+    ui = {
+      icons = {
+        package_installed = '✓',
+        package_pending = '➜',
+        package_uninstalled = '✗',
+      },
+    },
+  },
+}
+
+local lsp_path = vim.fn.stdpath 'config' .. '/lsp'
+for _, file in ipairs(vim.fn.readdir(lsp_path)) do
+  if file:match '%.lua$' and file ~= 'global.lua' then
+    local ls_name = file:gsub('%.lua$', '')
+    vim.lsp.enable(ls_name)
+  end
+end
 
 vim.pack.add { 'https://github.com/hrsh7th/cmp-nvim-lsp' }
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
 vim.lsp.config('*', {
+  -- capabilities = require('cmp_nvim_lsp').default_capabilities(),
   capabilities = {
     textDocument = {
       semanticTokens = {
@@ -12,18 +33,6 @@ vim.lsp.config('*', {
   },
   root_markers = { '.git' },
 })
-
--- https://github.com/onosendi/dotfiles/blob/master/common/.config/nvim/init.lua
--- Then load all other LSP configs
-local lsp_path = vim.fn.stdpath 'config' .. '/lua/lsp'
-for _, file in ipairs(vim.fn.readdir(lsp_path)) do
-  if file:match '%.lua$' and file ~= 'global.lua' then
-    local ls_name = file:gsub('%.lua$', '')
-    vim.lsp.enable(ls_name)
-    -- extend basic config (from nvim-lspconfig) with local config file
-    vim.lsp.config(ls_name, require('lsp.' .. ls_name))
-  end
-end
 
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('my.lsp', {}),
