@@ -13,6 +13,7 @@ require('mason').setup {
   },
 }
 
+vim.pack.add { 'https://github.com/neovim/nvim-lspconfig' }
 local lsp_path = vim.fn.stdpath 'config' .. '/lsp'
 for _, file in ipairs(vim.fn.readdir(lsp_path)) do
   if file:match '%.lua$' and file ~= 'global.lua' then
