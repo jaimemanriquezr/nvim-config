@@ -3,4 +3,4 @@ vim.o.shiftwidth = 4
 vim.o.expandtab = true
 vim.o.colorcolumn = '72'
 
-vim.keymap.set('n', '<F9>', ':w | !clear; python3 %<CR>', { desc = 'Run Python script' })
+vim.keymap.set('n', '<leader>R', ':w | python %<CR>', { desc = 'Run Python script', silent = true })

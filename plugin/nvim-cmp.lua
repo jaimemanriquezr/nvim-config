@@ -8,6 +8,7 @@ vim.pack.add {
   'https://github.com/hrsh7th/cmp-cmdline',
   'https://github.com/saadparwaiz1/cmp_luasnip',
   'https://github.com/petertriho/cmp-git',
+  'https://github.com/kdheepak/cmp-latex-symbols',
 }
 
 local cmp = require 'cmp'
@@ -46,6 +47,12 @@ cmp.setup {
   sources = cmp.config.sources({
     { name = 'nvim_lsp' },
     { name = 'luasnip' },
+    {
+      name = 'latex_symbols',
+      option = {
+        strategy = 0, -- mixed
+      },
+    },
   }, {}),
 }
 
@@ -79,7 +86,7 @@ cmp.setup.cmdline(':', {
   sources = cmp.config.sources({
     { name = 'path' },
   }, {
-    { name = 'cmdline' },
+    -- { name = 'cmdline' },
   }),
   matching = { disallow_symbol_nonprefix_matching = false },
 })

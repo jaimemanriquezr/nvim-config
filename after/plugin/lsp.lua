@@ -71,7 +71,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
-    map('gf', function()
+    map('gF', function()
       vim.lsp.buf.format {
         timeout_ms = 1000,
       }

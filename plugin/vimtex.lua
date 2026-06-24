@@ -25,5 +25,10 @@ vim.pack.add {
   'https://github.com/iurimateus/luasnip-latex-snippets.nvim',
   'https://github.com/rafamadriz/friendly-snippets',
 }
+
+-- vim.g.vimtex_toc_custom_matchers = { {
+--   title = 'Section',
+--   re = '\v^s*\\sectionname',
+-- } }
 require('luasnip-latex-snippets').setup()
-require('luasnip').config.setup { enable_autosnippets = true }
+-- require('luasnip').config.setup { enable_autosnippets = true }
