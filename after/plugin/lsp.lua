@@ -13,15 +13,20 @@ require('mason').setup {
   },
 }
 
+-- lsp configs
 vim.pack.add { 'https://github.com/neovim/nvim-lspconfig' }
-local lsp_path = vim.fn.stdpath 'config' .. '/lsp'
+local config_path = 'lsp-configs'
+local lsp_path = vim.fn.stdpath 'config' .. '/lua/' .. config_path
 for _, file in ipairs(vim.fn.readdir(lsp_path)) do
   if file:match '%.lua$' and file ~= 'global.lua' then
     local ls_name = file:gsub('%.lua$', '')
+    local ls_config = require(config_path .. '.' .. ls_name)
+    vim.lsp.config(ls_name, ls_config)
     vim.lsp.enable(ls_name)
   end
 end
 
+-- autocompletion
 vim.pack.add { 'https://github.com/hrsh7th/cmp-nvim-lsp' }
 vim.lsp.config('*', {
   -- capabilities = require('cmp_nvim_lsp').default_capabilities(),
@@ -78,6 +83,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end, 'Format buffer')
 
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+    if client and client.name == 'matlab_ls' then
+      client.server_capabilities.semanticTokensProvider = nil
+    end
     if client:supports_method 'textDocument/documentHighlight' then
       local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
       vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
