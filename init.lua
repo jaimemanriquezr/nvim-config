@@ -48,10 +48,15 @@ require 'config.10_autocmds'
 require 'config.20_keymaps'
 require 'config.30_usercmds'
 
-vim.pack.add { { src = 'https://github.com/scottmckendry/cyberdream.nvim', name = 'cyberdream' } }
-vim.pack.add { { src = 'https://github.com/catppuccin/nvim' } }
+vim.pack.add {
+  { src = 'https://github.com/scottmckendry/cyberdream.nvim', name = 'cyberdream' },
+  { src = 'https://github.com/catppuccin/nvim',               name = 'catppuccin' },
+  { src = 'https://github.com/EdenEast/nightfox.nvim',        name = 'nightfox' },
+}
 -- vim.cmd.colorscheme 'cyberdream'
-vim.cmd.colorscheme 'catppuccin-nvim'
+vim.cmd.colorscheme 'nightfox'
+require('nightfox').setup()
+-- vim.cmd.colorscheme 'catppuccin-nvim'
 
 vim.cmd.packadd 'nvim.undotree'
 vim.cmd.packadd 'nvim.difftool'
