@@ -12,7 +12,7 @@ require('matlab').setup {
   tmux_pane_focus = true,
 
   -- Behavior
-  auto_start = true,
+  auto_start = false,
   default_mappings = true,
   minimal_notifications = true,
 
@@ -25,3 +25,4 @@ require('matlab').setup {
   -- Debug logging
   debug = true,
 }
+vim.keymap.set('n', '<leader>ms', '<CMD>MatlabStartServer<CR>', { desc = 'MATLAB: Start server', silent = true })
