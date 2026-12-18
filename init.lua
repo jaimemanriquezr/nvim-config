@@ -1,18 +1,18 @@
 require('vim._core.ui2').enable {
   enable = not vim.g.vscode, -- Off in VS Code: ui2 hides vscode-neovim's cmdline popup.
-  msg = {        -- Options related to the message module.
+  msg = { -- Options related to the message module.
     ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
     ---or table mapping |ui-messages| kinds, triggers and IDs to a target.
     ---Table keys are are matched as a Lua pattern to the message ID. 'default'
     ---mapping applies to any omitted kind: { default = 'cmd', progress = 'msg' }.
     targets = 'cmd',
-    dialog = {        -- Options related to dialog window.
-      height = 0.5,   -- Maximum height.
+    dialog = { -- Options related to dialog window.
+      height = 0.5, -- Maximum height.
     },
-    msg = {           -- Options related to msg window.
-      height = 0.5,   -- Maximum height.
+    msg = { -- Options related to msg window.
+      height = 0.5, -- Maximum height.
     },
-    pager = {         -- Options related to message window.
+    pager = { -- Options related to message window.
       height = 0.999, -- Maximum height.
     },
   },
@@ -46,8 +46,8 @@ require 'config.30_usercmds'
 
 vim.pack.add {
   { src = 'https://github.com/scottmckendry/cyberdream.nvim', name = 'cyberdream' },
-  { src = 'https://github.com/catppuccin/nvim',               name = 'catppuccin' },
-  { src = 'https://github.com/EdenEast/nightfox.nvim',        name = 'nightfox' },
+  { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' },
+  { src = 'https://github.com/EdenEast/nightfox.nvim', name = 'nightfox' },
 }
 -- vim.cmd.colorscheme 'cyberdream'
 vim.cmd.colorscheme 'nightfox'
