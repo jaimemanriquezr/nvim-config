@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- lualine
 -- A blazing fast and easy to configure neovim statusline plugin written in pure lua.
 vim.pack.add { 'https://github.com/nvim-lualine/lualine.nvim' }

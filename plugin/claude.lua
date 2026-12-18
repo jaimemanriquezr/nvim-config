@@ -1,11 +1,9 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- claude-code
 -- 🧩 Claude Code Neovim IDE Extension
-
-local add = function(pack)
-  vim.pack.add { 'https://github.com/' .. pack }
-end
-add 'folke/snacks.nvim'
-add 'coder/claudecode.nvim'
+vim.pack.add { 'https://github.com/folke/snacks.nvim' }
+vim.pack.add { 'https://github.com/coder/claudecode.nvim' }
 
 require('claudecode').setup {
   config = true,

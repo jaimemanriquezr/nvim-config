@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- lazygit
 -- Plugin for calling lazygit from within neovim
 vim.pack.add { 'https://github.com/kdheepak/lazygit.nvim' }

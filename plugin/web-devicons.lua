@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- web-devicons
 -- Provides Nerd Font icons (glyphs) for use by neovim plugins
 vim.pack.add { 'https://github.com/nvim-tree/nvim-web-devicons' }

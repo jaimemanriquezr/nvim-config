@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- which-key
 -- Useful plugin to show pending keybinds
 vim.api.nvim_create_autocmd('VimEnter', {

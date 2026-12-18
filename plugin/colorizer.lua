@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- colorizer
 -- The fastest Neovim colorizer
 vim.api.nvim_create_autocmd('BufReadPre', {

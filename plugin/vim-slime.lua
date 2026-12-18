@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- vim-slime
 -- A vim plugin to give you some slime. (Emacs)
 vim.g.slime_target = 'tmux'

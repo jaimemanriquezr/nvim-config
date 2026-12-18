@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- orgmode is not loaded in VS Code
+
 vim.pack.add { 'https://github.com/nvim-orgmode/orgmode' }
 require('orgmode').setup {
   org_agenda_files = '~/orgfiles/**/*',

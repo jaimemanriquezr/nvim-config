@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- oil
 -- Neovim file explorer: edit your filesystem like a buffer
 vim.pack.add { 'https://github.com/stevearc/oil.nvim' }

@@ -1,5 +1,5 @@
 require('vim._core.ui2').enable {
-  enable = true, -- Whether to enable or disable the UI.
+  enable = not vim.g.vscode, -- Off in VS Code: ui2 hides vscode-neovim's cmdline popup.
   msg = {        -- Options related to the message module.
     ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
     ---or table mapping |ui-messages| kinds, triggers and IDs to a target.

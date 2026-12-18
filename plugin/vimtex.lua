@@ -1,6 +1,16 @@
 -- vimtex
 -- A modern Vim and neovim filetype plugin for LaTeX files
 vim.pack.add { { src = 'https://github.com/lervag/vimtex', name = 'vimtex' } }
+
+-- VS Code: keep motions and text objects; LaTeX Workshop compiles, views and folds
+if vim.g.vscode then
+  vim.g.vimtex_compiler_enabled = 0
+  vim.g.vimtex_view_enabled = 0
+  vim.g.vimtex_quickfix_enabled = 0
+  vim.g.vimtex_fold_enabled = 0
+  vim.g.vimtex_toc_enabled = 0
+  return
+end
 -- VimTeX configuration goes here, e.g.
 vim.g.vimtex_quickfix_autoclose_after_keystrokes = 1
 vim.g.vimtex_quickfix_open_on_warning = 0

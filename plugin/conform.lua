@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- conform
 -- Autoformat
 vim.pack.add { 'https://github.com/stevearc/conform.nvim' }

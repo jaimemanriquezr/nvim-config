@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- nvim-cmp
 -- Autocompletion
 vim.pack.add {

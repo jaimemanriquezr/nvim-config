@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- matlab.nvim
 -- Develop and run MATLAB from nvim
 vim.pack.add { 'https://github.com/idossha/matlab.nvim' }

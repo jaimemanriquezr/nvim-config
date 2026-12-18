@@ -1,3 +1,5 @@
+if vim.g.vscode then return end -- VS Code provides this
+
 -- neo-tree
 -- Neo-tree is a Neovim plugin to browse the file system
 vim.pack.add {
