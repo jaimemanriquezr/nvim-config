@@ -4,13 +4,11 @@ if vim.g.vscode then return end -- VS Code provides this
 -- Portable package manager for Neovim that runs everywhere Neovim runs. Easily install and manage LSP servers, DAP servers, linters, and formatters.
 vim.pack.add { 'https://github.com/mason-org/mason.nvim' }
 require('mason').setup {
-  opts = {
-    ui = {
-      icons = {
-        package_installed = '✓',
-        package_pending = '➜',
-        package_uninstalled = '✗',
-      },
+  ui = {
+    icons = {
+      package_installed = '✓',
+      package_pending = '➜',
+      package_uninstalled = '✗',
     },
   },
 }
@@ -20,7 +18,7 @@ vim.pack.add { 'https://github.com/neovim/nvim-lspconfig' }
 local config_path = 'lsp-configs'
 local lsp_path = vim.fn.stdpath 'config' .. '/lua/' .. config_path
 for _, file in ipairs(vim.fn.readdir(lsp_path)) do
-  if file:match '%.lua$' and file ~= 'global.lua' then
+  if file:match '%.lua$' then
     local ls_name = file:gsub('%.lua$', '')
     local ls_config = require(config_path .. '.' .. ls_name)
     vim.lsp.config(ls_name, ls_config)
@@ -28,10 +26,7 @@ for _, file in ipairs(vim.fn.readdir(lsp_path)) do
   end
 end
 
--- autocompletion
-vim.pack.add { 'https://github.com/hrsh7th/cmp-nvim-lsp' }
 vim.lsp.config('*', {
-  -- capabilities = require('cmp_nvim_lsp').default_capabilities(),
   capabilities = {
     textDocument = {
       semanticTokens = {
@@ -96,24 +91,22 @@ vim.api.nvim_create_autocmd('LspAttach', {
         callback = vim.lsp.buf.document_highlight,
       })
 
-      if not vim.g.vscode then
-        vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-          buffer = args.buf,
-          group = highlight_augroup,
-          callback = vim.lsp.buf.clear_references,
-        })
+      vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
+        buffer = args.buf,
+        group = highlight_augroup,
+        callback = vim.lsp.buf.clear_references,
+      })
 
-        vim.api.nvim_create_autocmd('LspDetach', {
-          group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
-          callback = function(event2)
-            vim.lsp.buf.clear_references()
-            vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buffer = event2.buf }
-          end,
-        })
-      end
+      vim.api.nvim_create_autocmd('LspDetach', {
+        group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
+        callback = function(event2)
+          vim.lsp.buf.clear_references()
+          vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buffer = event2.buf }
+        end,
+      })
     end
 
-    if client:supports_method 'textDocument/inlay_hint' then
+    if client:supports_method 'textDocument/inlayHint' then
       map('<leader>th', function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = args.buf })
       end, '[T]oggle Inlay [H]ints')
@@ -125,18 +118,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
       -- local chars = {}; for i = 32, 126 do table.insert(chars, string.char(i)) end
       -- client.server_capabilities.completionProvider.triggerCharacters = chars
       vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = false })
-    end
-
-    -- Auto-format ("lint") on save.
-    -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
-    if not client:supports_method 'textDocument/willSaveWaitUntil' and client:supports_method 'textDocument/formatting' then
-      vim.api.nvim_create_autocmd('BufWritePre', {
-        group = vim.api.nvim_create_augroup('my.lsp', { clear = false }),
-        buffer = args.buf,
-        callback = function()
-          vim.lsp.buf.format { bufnr = args.buf, id = client.id, timeout_ms = 1000 }
-        end,
-      })
     end
   end,
 })
