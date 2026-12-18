@@ -10,16 +10,12 @@ vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' }
 vim.keymap.set('t', '<A-t>', '<C-\\><C-n>:q!<CR>', { desc = 'Close terminal if open' })
 vim.keymap.set('t', '<A-s>', '<C-\\><C-n>:vsplit<CR>:term<CR>', { desc = 'Split into new terminal' })
 
-vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 vim.keymap.set('t', '<A-h>', '<C-\\><C-n><C-w><C-h>', { desc = 'Move focus to the left window' })
 vim.keymap.set('t', '<A-l>', '<C-\\><C-n><C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('t', '<A-j>', '<C-\\><C-n><C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('t', '<A-k>', '<C-\\><C-n><C-w><C-k>', { desc = 'Move focus to the upper window' })
 
--- VS Code: route window moves, pickers and LSP actions to VS Code commands
+-- VS Code: route pickers and LSP actions to VS Code commands
 if vim.g.vscode then
   local vscode = require 'vscode'
   vim.notify = vscode.notify
@@ -27,11 +23,6 @@ if vim.g.vscode then
   local function act(keys, command, desc, mode)
     vim.keymap.set(mode or 'n', keys, function() vscode.action(command) end, { desc = desc })
   end
-
-  act('<C-h>', 'workbench.action.navigateLeft', 'Move focus to the left group')
-  act('<C-l>', 'workbench.action.navigateRight', 'Move focus to the right group')
-  act('<C-j>', 'workbench.action.navigateDown', 'Move focus to the lower group')
-  act('<C-k>', 'workbench.action.navigateUp', 'Move focus to the upper group')
 
   act('<leader>sf', 'workbench.action.quickOpen', '[S]earch [F]iles')
   act('<leader>sg', 'workbench.action.findInFiles', '[S]earch by [G]rep')
