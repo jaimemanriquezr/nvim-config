@@ -13,10 +13,7 @@ require('conform').setup {
     -- Conform will run the first available formatter
     javascript = { 'prettierd', 'prettier', stop_after_first = true },
   },
-}
-
--- if format_on_save is a function, it will be called during BufWritePre
-require('conform').setup {
+  -- if format_on_save is a function, it will be called during BufWritePre
   format_on_save = function(bufnr)
     -- Disable autoformat on certain filetypes
     local ignore_filetypes = { 'sql', 'java' }
@@ -34,17 +31,5 @@ require('conform').setup {
     end
     -- ...additional logic...
     return { timeout_ms = 500, lsp_format = 'fallback' }
-  end,
-}
-
--- There is a similar affordance for format_after_save, which uses BufWritePost.
--- This is good for formatters that are too slow to run synchronously.
-require('conform').setup {
-  format_after_save = function(bufnr)
-    if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
-      return
-    end
-    -- ...additional logic...
-    return { lsp_format = 'fallback' }
   end,
 }
