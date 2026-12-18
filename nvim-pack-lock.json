@@ -32,6 +32,10 @@
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
     },
+    "esqueleto.nvim": {
+      "rev": "049a5023b44ed7290db34eca4ee11a0e3db09ab0",
+      "src": "https://github.com/cvigilv/esqueleto.nvim"
+    },
     "friendly-snippets": {
       "rev": "6cd7280adead7f586db6fccbd15d2cac7e2188b9",
       "src": "https://github.com/rafamadriz/friendly-snippets"
