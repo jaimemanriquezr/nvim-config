@@ -6,31 +6,7 @@ vim.pack.add { 'https://github.com/folke/snacks.nvim' }
 vim.pack.add { 'https://github.com/coder/claudecode.nvim' }
 
 require('claudecode').setup {
-  config = true,
-  opts = {
-    focus_after_send = true,
-  },
-  -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
-  -- so `:ClaudeCode` and friends work on a fresh start. Without it, a keys-only
-  -- spec defers loading until a <leader>a* mapping is pressed and the commands
-  -- would not exist yet.
-  cmd = {
-    'ClaudeCode',
-    'ClaudeCodeFocus',
-    'ClaudeCodeSelectModel',
-    'ClaudeCodeAdd',
-    'ClaudeCodeSend',
-    'ClaudeCodeSendText',
-    'ClaudeCodeTreeAdd',
-    'ClaudeCodeStatus',
-    'ClaudeCodeStart',
-    'ClaudeCodeStop',
-    'ClaudeCodeOpen',
-    'ClaudeCodeClose',
-    'ClaudeCodeDiffAccept',
-    'ClaudeCodeDiffDeny',
-    'ClaudeCodeCloseAllDiffs',
-  },
+  focus_after_send = true,
 }
 local get_selection = function()
   return table.concat(vim.fn.getregion(vim.fn.getpos "'<", vim.fn.getpos "'>", { type = vim.fn.visualmode() }), '\n')
