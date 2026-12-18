@@ -27,4 +27,10 @@ require('matlab').setup {
   -- Debug logging
   debug = true,
 }
+-- The plugin stops its tmux server on every exit, which errors outside tmux
+-- (including vscode-neovim); keep that hook only inside a tmux session.
+vim.api.nvim_clear_autocmds { group = 'matlab_nvim', event = 'VimLeave' }
+if vim.env.TMUX and vim.env.TMUX ~= '' then
+  vim.api.nvim_create_autocmd('VimLeave', { group = 'matlab_nvim', command = 'MatlabStopServer' })
+end
 vim.keymap.set('n', '<leader>ms', '<CMD>MatlabStartServer<CR>', { desc = 'MATLAB: Start server', silent = true })
